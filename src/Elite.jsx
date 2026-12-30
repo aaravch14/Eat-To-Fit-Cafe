@@ -10,10 +10,10 @@ export function EliteInvite({ onClick }) {
       </span>
       <span>
         <small>ELITE GYM · {live ? "FREE ENTRY" : "PREVIEW"}</small>
-        <strong>3 free memberships every week</strong>
+        <strong>3 FREE memberships every week</strong>
       </span>
       <span className="gymLink">
-        {live ? "Apply now" : "Preview form"} <ArrowUpRight size={17} />
+        {live ? "Enter for free" : "Preview form"} <ArrowUpRight size={17} />
       </span>
     </button>
   );
@@ -42,21 +42,22 @@ export function EliteForm() {
   if (status === "preview" || status === "saved")
     return (
       <section role="status">
-        <h3>{live ? "Application received" : "Preview complete"}</h3>
+        <h3>{live ? "Thank you! Your entry is in." : "Thanks for trying the preview!"}</h3>
         <p>
           {live
-            ? "We’ll contact selected applicants on WhatsApp."
-            : "No entry was submitted. The café is testing this form with sample details."}
+            ? "We received your free entry. If we pick your plan, we’ll message you on WhatsApp."
+            : "This was a demo. Entries are closed, so nothing was submitted or saved."}
         </p>
       </section>
     );
   return (
     <form className="gymForm" onSubmit={submit} autoComplete="off">
-      <b>3 free Elite Gym memberships each week</b>
+      <b>3 FREE Elite Gym memberships each week</b>
       <p>
-        Tell us one fitness goal and how you’ll work toward it. The café team
-        picks three clear, practical plans each Sunday after 11:59 pm IST. One
-        entry per week. No purchase needed.
+        <strong>Free to enter.</strong> No purchase needed. Tell us your fitness goal and one step you’ll take to reach it.
+      </p>
+      <p>
+        Each week, our café team picks three clear, practical plans. Each person gets a free membership. Enter once a week by Sunday at 11:59 pm IST.
       </p>
       {!live && (
         <p className="sample">
