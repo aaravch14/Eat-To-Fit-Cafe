@@ -18,3 +18,8 @@ Six original photos plus 44 recipe adaptations and sample images from https://du
 Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN (Workers AI access) as server-only variables on the Eat-2-Fit Vercel project. Redeploy and test a general question using the deployed URL. Local development with API routes requires vercel dev. The downloadable HTML alone has no backend. The API sends only the general question to Workers AI. Add a gateway rate limit before public rollout because the built-in limit is per server instance.
 
 Orders include downloadable sample receipts. Prices include an illustrative Delhi 5% GST on food after discounts plus delivery, with wallet credit treated as payment. Verify tax treatment and registration before use. No map is required for delivery distance.
+
+## Weekly Elite Gym applications
+Default is a disabled preview. Before enabling, confirm the gym arrangement, membership terms, eligibility, privacy notice, retention and deletion process and staffed WhatsApp opt-out handling. Use a dedicated Supabase project and run elite.sql once. Set SUPABASE_URL, SUPABASE_SECRET_KEY (server secret only), and VITE_ELITE_OPEN=true on Vercel Production and redeploy. Enable request rate limits and verify phone ownership before marketing.
+
+Review elite_entries by week_start in the private Supabase dashboard. Evaluate plan clarity and practicality independently of personal details and marketing choices. Assign selected_slot 1, 2 or 3 to selected entries. The database limits entries per phone per Monday–Sunday IST week and prevents duplicate slots. Contact selected entrants manually. The form sends no messages. Respect the latest consent, suppress STOP requests across all weeks and never use entry-only permissions for marketing.

@@ -142,3 +142,29 @@ test("Basil limits recommendations to the supplied menu", () => {
   ]);
   assert.match(answer("How much is delivery?", active).text, /₹49/);
 });
+
+import elite,{weekStart} from './api/elite.js'
+test('Elite week changes at Monday midnight in Delhi',()=>{
+ assert.equal(weekStart(new Date('2026-01-04T18:29:00Z')),'2025-12-29')
+ assert.equal(weekStart(new Date('2026-01-04T18:30:00Z')),'2026-01-05')
+})
+test('Elite entry consent and offers are independent',async t=>{
+ const body={name:'Demo',phone:'9000000000',age:'23',gender:'Prefer not to say',city:'Delhi',plan:'Try weekly yoga.'}
+ const run=()=>elite({method:'POST',body},{setHeader(){},status:n=>({end:()=>n})})
+ process.env.VITE_ELITE_OPEN='false'
+ assert.equal(await run(),503)
+ process.env.VITE_ELITE_OPEN='true'
+ process.env.SUPABASE_URL='https://mock.invalid'
+ process.env.SUPABASE_SECRET_KEY='mock'
+ let row
+ t.mock.method(globalThis,'fetch',async(_,opts)=>{row=JSON.parse(opts.body);return {status:201}})
+ assert.equal(await run(),400)
+ body.entry='on'
+ assert.equal(await run(),201)
+ assert.equal(row.offers,false)
+ body.offers='on'
+ assert.equal(await run(),201)
+ assert.equal(row.offers,true)
+ body.age='15'
+ assert.equal(await run(),400)
+})

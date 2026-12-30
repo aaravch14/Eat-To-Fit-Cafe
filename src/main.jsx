@@ -1,3 +1,4 @@
+import { EliteInvite, EliteForm } from "./Elite";
 import Welcome from "./Welcome";
 import { Savings } from "./Perks";
 import { Checkout, Receipt } from "./Checkout";
@@ -210,12 +211,18 @@ function App() {
   const [welcome, setWelcome] = useState(true);
   const [rushNotice, setRushNotice] = useState(true);
   useEffect(() => {
-    if (page !== "Menu" || panel) { setRushNotice(false); setWelcome(false); }
+    if (page !== "Menu" || panel) {
+      setRushNotice(false);
+      setWelcome(false);
+    }
   }, [page, panel]);
   useEffect(() => {
     const greeting = setTimeout(() => setWelcome(false), 8000);
     const timer = setTimeout(() => setRushNotice(false), 13000);
-    return () => {clearTimeout(greeting); clearTimeout(timer);};
+    return () => {
+      clearTimeout(greeting);
+      clearTimeout(timer);
+    };
   }, []);
   const { bag, fav, credits, orders } = user;
   const { day, key: date } = today(now);
@@ -375,7 +382,14 @@ function App() {
   );
   return (
     <>
-      {welcome && <Welcome dismiss={() => {setWelcome(false);setRushNotice(false)}} />}
+      {welcome && (
+        <Welcome
+          dismiss={() => {
+            setWelcome(false);
+            setRushNotice(false);
+          }}
+        />
+      )}
       {!welcome && rushNotice && (
         <aside className="rushNotice" aria-label="Order ahead">
           <Clock3 size={23} aria-hidden="true" />
@@ -383,12 +397,22 @@ function App() {
             <b>Beat the rush</b>
             <div>Order ahead to save time.</div>
           </div>
-          <button className="rushOrder" onClick={() => {
-            setRushNotice(false);
-            menuHeading.current?.focus({preventScroll:true});
-            menuHeading.current?.scrollIntoView({block:"start"});
-          }}>Order now</button>
-          <button aria-label="Dismiss reminder" onClick={() => setRushNotice(false)}><X size={17}/></button>
+          <button
+            className="rushOrder"
+            onClick={() => {
+              setRushNotice(false);
+              menuHeading.current?.focus({ preventScroll: true });
+              menuHeading.current?.scrollIntoView({ block: "start" });
+            }}
+          >
+            Order now
+          </button>
+          <button
+            aria-label="Dismiss reminder"
+            onClick={() => setRushNotice(false)}
+          >
+            <X size={17} />
+          </button>
         </aside>
       )}
       <header>
@@ -482,6 +506,7 @@ function App() {
             </div>
           </section>
         )}
+        {page === "Menu" && <EliteInvite onClick={() => show("Elite Gym")} />}
         <div className="perks">
           <b>
             {day === 5
@@ -659,6 +684,7 @@ function App() {
               </button>
             </>
           )}
+          {panel === "Elite Gym" && <EliteForm />}
           {panel === "Welcome offer" && (
             <Offer
               done={orders.length > 0}
