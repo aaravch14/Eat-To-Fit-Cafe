@@ -1,3 +1,4 @@
+import Welcome from "./Welcome";
 import { Savings } from "./Perks";
 import { Checkout, Receipt } from "./Checkout";
 import { cafe } from "./quote";
@@ -206,13 +207,15 @@ function App() {
     [now, tick] = useState(new Date());
   const dialog = useRef();
   const menuHeading = useRef();
+  const [welcome, setWelcome] = useState(true);
   const [rushNotice, setRushNotice] = useState(true);
   useEffect(() => {
-    if (page !== "Menu" || panel) setRushNotice(false);
+    if (page !== "Menu" || panel) { setRushNotice(false); setWelcome(false); }
   }, [page, panel]);
   useEffect(() => {
-    const timer = setTimeout(() => setRushNotice(false), 5000);
-    return () => clearTimeout(timer);
+    const greeting = setTimeout(() => setWelcome(false), 8000);
+    const timer = setTimeout(() => setRushNotice(false), 13000);
+    return () => {clearTimeout(greeting); clearTimeout(timer);};
   }, []);
   const { bag, fav, credits, orders } = user;
   const { day, key: date } = today(now);
@@ -372,7 +375,8 @@ function App() {
   );
   return (
     <>
-      {rushNotice && (
+      {welcome && <Welcome dismiss={() => {setWelcome(false);setRushNotice(false)}} />}
+      {!welcome && rushNotice && (
         <aside className="rushNotice" aria-label="Order ahead">
           <Clock3 size={23} aria-hidden="true" />
           <div role="status">
