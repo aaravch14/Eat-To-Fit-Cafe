@@ -6,6 +6,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowLeft,
+  Clock3,
   Salad,
   ShoppingBag,
   Wallet,
@@ -204,6 +205,15 @@ function App() {
     [use, redeem] = useState(true),
     [now, tick] = useState(new Date());
   const dialog = useRef();
+  const menuHeading = useRef();
+  const [rushNotice, setRushNotice] = useState(true);
+  useEffect(() => {
+    if (page !== "Menu" || panel) setRushNotice(false);
+  }, [page, panel]);
+  useEffect(() => {
+    const timer = setTimeout(() => setRushNotice(false), 5000);
+    return () => clearTimeout(timer);
+  }, []);
   const { bag, fav, credits, orders } = user;
   const { day, key: date } = today(now);
 
@@ -362,6 +372,21 @@ function App() {
   );
   return (
     <>
+      {rushNotice && (
+        <aside className="rushNotice" aria-label="Order ahead">
+          <Clock3 size={23} aria-hidden="true" />
+          <div role="status">
+            <b>Beat the rush</b>
+            <div>Order ahead to save time.</div>
+          </div>
+          <button className="rushOrder" onClick={() => {
+            setRushNotice(false);
+            menuHeading.current?.focus({preventScroll:true});
+            menuHeading.current?.scrollIntoView({block:"start"});
+          }}>Order now</button>
+          <button aria-label="Dismiss reminder" onClick={() => setRushNotice(false)}><X size={17}/></button>
+        </aside>
+      )}
       <header>
         <div className="wrap line">
           <button className="brand" onClick={() => navigate("Menu")}>
@@ -483,7 +508,7 @@ function App() {
           </>
         ) : (
           <>
-            <div className="line headline">
+            <div className="line headline" ref={menuHeading} tabIndex={-1}>
               <h2>{page === "Menu" ? "Today’s menu" : page}</h2>
               <div className="date">
                 <CalendarDays size={17} />
