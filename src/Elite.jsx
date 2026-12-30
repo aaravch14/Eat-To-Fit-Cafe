@@ -109,8 +109,8 @@ export function EliteForm() {
           </label>
           <label>
             Gender
-            <select name="gender" required defaultValue="Prefer not to say">
-              {["Prefer not to say", "Woman", "Man", "Non-binary", "Other"].map(
+            <select name="gender" required>
+              {["Male", "Female"].map(
                 (g) => (
                   <option key={g}>{g}</option>
                 ),

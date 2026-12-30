@@ -149,7 +149,7 @@ test('Elite week changes at Monday midnight in Delhi',()=>{
  assert.equal(weekStart(new Date('2026-01-04T18:30:00Z')),'2026-01-05')
 })
 test('Elite entry consent and offers are independent',async t=>{
- const body={name:'Demo',phone:'9000000000',age:'23',gender:'Prefer not to say',city:'Delhi',plan:'Try weekly yoga.'}
+ const body={name:'Demo',phone:'9000000000',age:'23',gender:'Male',city:'Delhi',plan:'Try weekly yoga.'}
  const run=()=>elite({method:'POST',body},{setHeader(){},status:n=>({end:()=>n})})
  process.env.VITE_ELITE_OPEN='false'
  assert.equal(await run(),503)
@@ -162,6 +162,9 @@ test('Elite entry consent and offers are independent',async t=>{
  body.entry='on'
  assert.equal(await run(),201)
  assert.equal(row.offers,false)
+ body.gender='Other'
+ assert.equal(await run(),400)
+ body.gender='Female'
  body.offers='on'
  assert.equal(await run(),201)
  assert.equal(row.offers,true)

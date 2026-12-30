@@ -27,7 +27,7 @@ export default async function handler(req, res) {
     !Number.isInteger(Number(age)) ||
     age < 18 ||
     age > 120 ||
-    !["Prefer not to say", "Woman", "Man", "Non-binary", "Other"].includes(
+    !["Male", "Female"].includes(
       gender,
     ) ||
     entry !== "on"
