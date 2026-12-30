@@ -29,7 +29,8 @@ import {
 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import data from "./menu.json";
-import { answer, bill, today } from "./shop";
+import Basil from "./Basil.jsx";
+import { bill, today } from "./shop";
 import "./style.css";
 
 const photos = import.meta.glob("./images/*.webp", {
@@ -189,103 +190,6 @@ function Offer({ unlock, claimed, done, close }) {
       </p>
       <button className="primary">Get scratch card</button>
     </form>
-  );
-}
-function Chat({ menu, open }) {
-  const [messages, set] = useState([]),
-    end = useRef();
-  useEffect(() => {
-    end.current.scrollIntoView({ block: "nearest" });
-  }, [messages]);
-  const [busy, wait] = useState(false);
-  async function ask(q) {
-    q = q.trim();
-    if (!q || busy) return;
-    const local = answer(q, menu);
-    if (!local.general) return set([...messages, { q, ...local }]);
-    wait(true);
-    set([...messages, { q, text: "Thinking…" }]);
-    let text =
-      "General chat is offline. I can still show today’s menu and rewards.";
-    try {
-      if (location.protocol.startsWith("http")) {
-        const result = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question: q }),
-          signal: AbortSignal.timeout(14000),
-        });
-        if (result.ok) {
-          const data = await result.json();
-          if (typeof data.text === "string") text = data.text;
-        } else if (result.status === 429)
-          text = "Please wait a minute and try again.";
-      }
-    } catch {
-    } finally {
-      wait(false);
-      set([...messages, { q, text }]);
-    }
-  }
-  return (
-    <>
-      <p>
-        Ask Basil about the menu or a general topic. General questions go to
-        Cloudflare when connected. Leave out private details.
-      </p>
-      <div aria-live="polite">
-        {messages.map(({ q, text, dishes }, i) => (
-          <div key={i}>
-            <p className="bubble">{q}</p>
-            <p>{text}</p>
-            {dishes?.map((d) => (
-              <button
-                key={d.name}
-                className="line choice"
-                onClick={() => open(d)}
-              >
-                {d.name}
-                <b>₹{d.price}</b>
-              </button>
-            ))}
-          </div>
-        ))}
-        <div ref={end} />
-      </div>
-      <div className="chatFoot">
-        <div className="row">
-          {["Veg", "Non-veg", "Vegan", "Keto"].map((t) => (
-            <button
-              className="pill"
-              key={t}
-              disabled={busy}
-              onClick={() => ask(t)}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-        <form
-          className="line"
-          onSubmit={(e) => {
-            e.preventDefault();
-            ask(e.target.q.value);
-            e.target.reset();
-          }}
-        >
-          <input
-            name="q"
-            disabled={busy}
-            aria-label="Question"
-            placeholder="Ask Basil…"
-            maxLength={180}
-          />
-          <button className="round" disabled={busy} aria-label="Send">
-            <Send size={19} />
-          </button>
-        </form>
-      </div>
-    </>
   );
 }
 function App() {
@@ -625,14 +529,11 @@ function App() {
           </>
         )}
         <footer>
-          Eat To Fit Cafe · Demo café · Photos are illustrative. Check ingredients with
-          the kitchen before ordering.
+          Eat To Fit Cafe · Demo café · Photos are illustrative. Check
+          ingredients with the kitchen before ordering.
         </footer>
       </main>
-      <button className="bot" onClick={() => show("Ask Basil")}>
-        <MessageCircle size={23} />
-        Ask Basil
-      </button>
+      <Basil key={date} menu={menu} open={show} />
       <dialog
         ref={dialog}
         onCancel={() => show("")}
@@ -693,7 +594,7 @@ function App() {
               close={() => show("")}
             />
           )}
-          {panel === "Ask Basil" && <Chat menu={menu} open={show} />}
+
           {panel === "My credits" && (
             <>
               <h2>{money(credits)}</h2>

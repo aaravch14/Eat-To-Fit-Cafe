@@ -123,3 +123,22 @@ test("Cloudflare general question route", async (t) => {
     { text: "Hello" },
   );
 });
+test("Basil limits recommendations to the supplied menu", () => {
+  const active = menu.slice(0, 4);
+  for (const q of [
+    "Do you have sushi?",
+    "Recommend a burger",
+    "What vegetarian dishes are available?",
+    "Suggest chicken under ₹300",
+  ]) {
+    const result = answer(q, active);
+    assert.ok(
+      result.dishes.length && result.dishes.every((d) => active.includes(d)),
+    );
+    assert.doesNotMatch(result.text, /sushi|burger/i);
+  }
+  assert.deepEqual(answer("What’s in Paneer Salad?", active).dishes, [
+    active[0],
+  ]);
+  assert.match(answer("How much is delivery?", active).text, /₹49/);
+});
