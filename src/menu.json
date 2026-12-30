@@ -1,0 +1,972 @@
+[
+  {
+    "name": "Paneer Salad",
+    "price": 229,
+    "veg": true,
+    "ingredients": "100 g grilled paneer, lettuce, cucumber, tomato, onion, capsicum, lemon juice, fresh herbs, black pepper",
+    "kcal": 360,
+    "macros": [
+      22,
+      16,
+      24,
+      4
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "name": "Grilled Chicken Wrap",
+    "price": 229,
+    "veg": false,
+    "ingredients": "100 g grilled chicken breast, whole-wheat tortilla, lettuce, tomato, cucumber, onion, Greek yogurt dressing, herbs and spices",
+    "kcal": 390,
+    "macros": [
+      32,
+      35,
+      13,
+      5
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "name": "Chicken Salad",
+    "price": 249,
+    "veg": false,
+    "ingredients": "120 g grilled chicken breast, lettuce, cucumber, tomato, onion, carrot, lemon juice, black pepper, 1 tsp olive oil",
+    "kcal": 320,
+    "macros": [
+      35,
+      14,
+      13,
+      5
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "name": "Chickpea Salad",
+    "price": 169,
+    "veg": true,
+    "ingredients": "120 g boiled chickpeas, cucumber, tomato, onion, carrot, coriander, lemon juice, black pepper, 1 tsp olive oil",
+    "kcal": 310,
+    "macros": [
+      14,
+      42,
+      9,
+      10
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "vegan": true
+  },
+  {
+    "name": "Egg Omelette",
+    "price": 129,
+    "veg": false,
+    "ingredients": "3 eggs, onion, tomato, capsicum, fresh herbs, black pepper, salt, 1 tsp olive oil",
+    "kcal": 280,
+    "macros": [
+      20,
+      8,
+      18,
+      2
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "keto": true
+  },
+  {
+    "name": "Grilled Fish Salad",
+    "price": 299,
+    "veg": false,
+    "ingredients": "150 g grilled fish, lettuce, cucumber, tomato, onion, lemon juice, fresh herbs, black pepper, 1 tsp olive oil",
+    "kcal": 300,
+    "macros": [
+      34,
+      12,
+      13,
+      4
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "name": "Wholegrain Margherita",
+    "image": "d1",
+    "price": 159,
+    "veg": true,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Wholegrain dough, Tomato sauce, Fresh mozzarella cheese, Fresh basil leaves, Olive oil, Salt and pepper to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 35
+  },
+  {
+    "name": "Ginger Tofu Stir-Fry",
+    "image": "d2",
+    "price": 169,
+    "veg": true,
+    "vegan": true,
+    "keto": false,
+    "ingredients": "Tofu, Broccoli florets, Carrots, Bell peppers, Soy sauce, Ginger, Garlic, Sesame oil, Cooked rice for serving",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 35
+  },
+  {
+    "name": "Chicken Yogurt Alfredo",
+    "image": "d4",
+    "price": 269,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Fettuccine pasta, Chicken breast, Greek yogurt, Parmesan cheese, Garlic, Butter, Salt and pepper to taste, Fresh parsley for garnish",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 35
+  },
+  {
+    "name": "Mango Salsa Chicken",
+    "image": "d5",
+    "price": 279,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Chicken thighs, Mango, Red onion, Cilantro, Lime juice, Jalape\u00f1o, Salt and pepper to taste, Cooked rice for serving",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 40
+  },
+  {
+    "name": "Quinoa Salad with Avocado",
+    "image": "d6",
+    "price": 209,
+    "veg": true,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Quinoa, Avocado, Cherry tomatoes, Cucumber, Red bell pepper, Feta cheese, Lemon vinaigrette dressing, Salt and pepper to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 35
+  },
+  {
+    "name": "Tomato Basil Bruschetta",
+    "image": "d7",
+    "price": 219,
+    "veg": true,
+    "vegan": true,
+    "keto": false,
+    "ingredients": "Baguette, Tomatoes, Fresh basil, Garlic cloves, Olive oil, Salt and pepper to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 25
+  },
+  {
+    "name": "Broccoli & Lamb Stir-Fry",
+    "image": "d8",
+    "price": 309,
+    "veg": false,
+    "vegan": false,
+    "keto": true,
+    "ingredients": "Lamb, Broccoli florets, Soy sauce, Oyster sauce, Sesame oil, Garlic, Ginger, Cornstarch",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 35
+  },
+  {
+    "name": "Caprese Salad",
+    "image": "d9",
+    "price": 149,
+    "veg": true,
+    "vegan": false,
+    "keto": true,
+    "ingredients": "Tomatoes, Fresh mozzarella cheese, Fresh basil leaves, Extra virgin olive oil, Salt and pepper to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 10
+  },
+  {
+    "name": "Shrimp Scampi Pasta",
+    "image": "d10",
+    "price": 239,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Linguine pasta, Shrimp, Garlic, Vegetable stock, Lemon juice, Red pepper flakes, Fresh parsley, Salt and pepper to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 35
+  },
+  {
+    "name": "Chicken Biryani",
+    "image": "d11",
+    "price": 249,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Basmati rice, Chicken, Onions, Tomatoes, Yogurt, Ginger-garlic paste, Biryani masala, Green chilies, Fresh coriander leaves, Mint leaves, Ghee, Salt to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 75
+  },
+  {
+    "name": "Chicken Karahi",
+    "image": "d12",
+    "price": 259,
+    "veg": false,
+    "vegan": false,
+    "keto": true,
+    "ingredients": "Chicken, Tomatoes, Green chilies, Ginger, Garlic, Coriander powder, Cumin powder, Red chili powder, Garam masala, Cooking oil, Fresh coriander leaves, Salt to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 50
+  },
+  {
+    "name": "Aloo Keema",
+    "image": "d13",
+    "price": 269,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Ground lamb, Potatoes, Onions, Tomatoes, Ginger-garlic paste, Cumin powder, Coriander powder, Turmeric powder, Red chili powder, Cooking oil, Fresh coriander leaves, Salt to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 60
+  },
+  {
+    "name": "Lamb Chapli Kebabs",
+    "image": "d14",
+    "price": 279,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Ground lamb, Onions, Tomatoes, Green chilies, Coriander leaves, Pomegranate seeds, Ginger-garlic paste, Cumin powder, Coriander powder, Red chili powder, Egg, Cooking oil, Salt to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 50
+  },
+  {
+    "name": "Saag & Makki Roti",
+    "image": "d15",
+    "price": 209,
+    "veg": true,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Mustard greens, Spinach, Cornmeal (makki ka atta), Onions, Green chilies, Ginger, Ghee, Salt to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 70
+  },
+  {
+    "name": "Japanese Ramen Soup",
+    "image": "d16",
+    "price": 299,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Ramen noodles, Chicken broth, Soy sauce, Sesame oil, Shiitake mushrooms, Bok choy, Green onions, Soft-boiled eggs, Grilled chicken slices, Norwegian seaweed (nori)",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 45
+  },
+  {
+    "name": "Moroccan Chickpea Tagine",
+    "image": "d17",
+    "price": 229,
+    "veg": true,
+    "vegan": true,
+    "keto": false,
+    "ingredients": "Chickpeas, Tomatoes, Carrots, Onions, Garlic, Cumin, Coriander, Cinnamon, Paprika, Vegetable broth, Olives, Fresh cilantro",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 45
+  },
+  {
+    "name": "Korean Bibimbap",
+    "image": "d18",
+    "price": 229,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Cooked white rice, Marinated lamb, Carrots, Spinach, Zucchini, Bean sprouts, Fried egg, Gochujang (Korean red pepper paste), Sesame oil, Toasted sesame seeds",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 50
+  },
+  {
+    "name": "Lamb & Aubergine Bake",
+    "image": "d19",
+    "price": 239,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Eggplants, Ground lamb, Onions, Garlic, Tomatoes, Cinnamon, Allspice, Nutmeg, Olive oil, Milk, Parmesan cheese, Egg yolks",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 90
+  },
+  {
+    "name": "Kasuri Chicken",
+    "image": "d20",
+    "price": 249,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Chicken thighs, Yogurt, Ginger-garlic paste, Garam masala, Kashmiri red chili powder, Tomato puree, Butter, Greek yogurt, Kasuri methi (dried fenugreek leaves), Salt to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 55
+  },
+  {
+    "name": "Thai Green Curry",
+    "image": "d21",
+    "price": 259,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Chicken thighs, Green curry paste, Coconut milk, Fish sauce, Eggplant, Bell peppers, Basil leaves, Jasmine rice for serving",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 50
+  },
+  {
+    "name": "Mango Lassi",
+    "image": "d22",
+    "price": 189,
+    "veg": true,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Ripe mango, Yogurt, Milk, Honey, Cardamom powder, Ice cubes",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 10
+  },
+  {
+    "name": "Turkish Lamb Kebabs",
+    "image": "d24",
+    "price": 289,
+    "veg": false,
+    "vegan": false,
+    "keto": true,
+    "ingredients": "Ground lamb, Onions, Garlic, Parsley, Cumin, Coriander, Red pepper flakes, Salt and pepper to taste, Tahini sauce",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 40
+  },
+  {
+    "name": "Blueberry Banana Smoothie",
+    "image": "d25",
+    "price": 219,
+    "veg": true,
+    "vegan": true,
+    "keto": false,
+    "ingredients": "Blueberries, Banana, Almond milk, Chia seeds (optional)",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 10
+  },
+  {
+    "name": "Mexican Street Corn (Elote)",
+    "image": "d26",
+    "price": 229,
+    "veg": true,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Corn on the cob, Eggless mayo, Cotija cheese, Chili powder, Lime wedges",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 30
+  },
+  {
+    "name": "Beetroot Borscht",
+    "image": "d27",
+    "price": 149,
+    "veg": true,
+    "vegan": true,
+    "keto": false,
+    "ingredients": "Beets, Cabbage, Potatoes, Onions, Carrots, Tomato paste, Vegetable broth, Garlic, Bay leaves",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 70
+  },
+  {
+    "name": "South Indian Masala Dosa",
+    "image": "d28",
+    "price": 159,
+    "veg": true,
+    "vegan": true,
+    "keto": false,
+    "ingredients": "Dosa batter (fermented rice and urad dal batter), Potatoes, Onions, Mustard seeds, Cumin seeds, Curry leaves, Turmeric powder, Green chilies, Olive oil, Coconut chutney for serving",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 60
+  },
+  {
+    "name": "Lebanese Falafel Wrap",
+    "image": "d29",
+    "price": 169,
+    "veg": true,
+    "vegan": true,
+    "keto": false,
+    "ingredients": "Falafel balls, Whole wheat or regular wraps, Tomatoes, Cucumbers, Red onions, Lettuce, Tahini sauce, Fresh parsley",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 25
+  },
+  {
+    "name": "Roasted Patatas Bravas",
+    "image": "d31",
+    "price": 189,
+    "veg": true,
+    "vegan": true,
+    "keto": false,
+    "ingredients": "Potatoes, Olive oil, Garlic, Smoked paprika, Tomato sauce, Eggless mayo, Hot sauce, Fresh parsley",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 50
+  },
+  {
+    "name": "Vietnamese Fresh Spring Rolls",
+    "image": "d32",
+    "price": 279,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Rice paper wrappers, Shrimp, Rice vermicelli, Lettuce leaves, Carrots, Cucumber, Fresh mint leaves, Peanut dipping sauce",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 25
+  },
+  {
+    "name": "Mediterranean Quinoa Salad",
+    "image": "d33",
+    "price": 209,
+    "veg": true,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Quinoa, Cherry tomatoes, Cucumber, Kalamata olives, Red onion, Feta cheese, Fresh parsley, Lemon vinaigrette dressing",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 35
+  },
+  {
+    "name": "Mexican Chicken Enchiladas",
+    "image": "d36",
+    "price": 229,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Chicken breasts, Corn tortillas, Enchilada sauce, Black beans, Corn kernels, Shredded Mexican cheese blend, Fresh cilantro, Sour cream for serving",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 45
+  },
+  {
+    "name": "Thai Coconut Shrimp Curry",
+    "image": "d37",
+    "price": 239,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Shrimp, Coconut milk, Red curry paste, Fish sauce, Bell peppers, Zucchini, Fresh basil leaves, Jasmine rice for serving",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 35
+  },
+  {
+    "name": "Spinach Feta Filo",
+    "image": "d38",
+    "price": 249,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Phyllo dough, Spinach, Feta cheese, Onions, Eggs, Olive oil, Dill, Salt and pepper to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 70
+  },
+  {
+    "name": "Moroccan Couscous Salad",
+    "image": "d39",
+    "price": 179,
+    "veg": true,
+    "vegan": true,
+    "keto": false,
+    "ingredients": "Couscous, Chickpeas, Cherry tomatoes, Cucumber, Red onion, Fresh mint leaves, Lemon vinaigrette dressing",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 25
+  },
+  {
+    "name": "Caprese Bruschetta",
+    "image": "d41",
+    "price": 199,
+    "veg": true,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Baguette, Tomatoes, Fresh mozzarella, Fresh basil leaves, Olive oil, Garlic, Salt and pepper to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 20
+  },
+  {
+    "name": "Teriyaki Chicken Stir-Fry",
+    "image": "d42",
+    "price": 289,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Chicken breast, Broccoli florets, Bell peppers, Carrots, Soy sauce, Teriyaki sauce, Sesame oil, Garlic, Ginger, Cooked rice for serving",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 25
+  },
+  {
+    "name": "Mango Avocado Salsa",
+    "image": "d43",
+    "price": 219,
+    "veg": true,
+    "vegan": true,
+    "keto": false,
+    "ingredients": "Mango, Avocado, Red onion, Cilantro, Lime juice, Salt and pepper to taste, Tortilla chips for serving",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 10
+  },
+  {
+    "name": "Shrimp and Asparagus Stir-Fry",
+    "image": "d44",
+    "price": 309,
+    "veg": false,
+    "vegan": false,
+    "keto": true,
+    "ingredients": "Shrimp, Asparagus spears, Soy sauce, Sesame oil, Garlic, Ginger, Red pepper flakes, Green onions",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 25
+  },
+  {
+    "name": "Garlic Tomato Flatbread",
+    "image": "d45",
+    "price": 149,
+    "veg": true,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Wholegrain dough, Tomatoes, Fresh mozzarella, Fresh basil leaves, Olive oil, Garlic, Salt and pepper to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 32
+  },
+  {
+    "name": "Cherry Tomato Pesto Penne",
+    "image": "d46",
+    "price": 159,
+    "veg": true,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Penne pasta, Basil pesto sauce, Cherry tomatoes, Parmesan cheese, Salt and black pepper to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 25
+  },
+  {
+    "name": "Hawaiian Chicken Skewers",
+    "image": "d47",
+    "price": 249,
+    "veg": false,
+    "vegan": false,
+    "keto": false,
+    "ingredients": "Chicken breasts, Pineapple chunks, Bell peppers, Red onion, Soy sauce, Pineapple juice, Ketchup, Brown sugar, Garlic, Wooden skewers",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 35
+  },
+  {
+    "name": "Cucumber Avocado Rolls",
+    "image": "d48",
+    "price": 179,
+    "veg": true,
+    "vegan": true,
+    "keto": false,
+    "ingredients": "Sushi rice, Nori sheets, Cucumber, Avocado, Soy sauce for dipping, Pickled ginger and wasabi for serving",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 20
+  },
+  {
+    "name": "Mediterranean Chickpea Salad",
+    "image": "d49",
+    "price": 189,
+    "veg": true,
+    "vegan": true,
+    "keto": false,
+    "ingredients": "Canned chickpeas, Cherry tomatoes, Cucumber, Red onion, Kalamata olives, Olive oil, Lemon juice, Dried oregano, Salt and pepper to taste",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 15
+  },
+  {
+    "name": "Pineapple Coconut Smoothie",
+    "image": "d50",
+    "price": 199,
+    "veg": true,
+    "vegan": true,
+    "keto": false,
+    "ingredients": "Pineapple chunks, Coconut milk, Banana, Ice cubes",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minutes": 10
+  }
+]
