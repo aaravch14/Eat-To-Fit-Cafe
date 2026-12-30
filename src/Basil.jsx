@@ -2,6 +2,8 @@ import React, { useEffect, useRef } from "react";
 import { answer } from "./shop";
 export default function Basil({ menu, open }) {
   const mount = useRef();
+  const openDish = useRef(open);
+  openDish.current = open;
   useEffect(() => {
     const host = document.createElement("div");
     mount.current.append(host);
@@ -338,7 +340,7 @@ export default function Basil({ menu, open }) {
             btn.append(img, d.name, price);
             btn.onclick = () => {
               toggle(false);
-              open(d);
+              openDish.current(d);
             };
             reply.append(btn);
           }

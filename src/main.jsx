@@ -4,6 +4,7 @@ const gateway = import.meta.env.VITE_GATEWAY === "test";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  ArrowLeft,
   Salad,
   ShoppingBag,
   Wallet,
@@ -195,7 +196,8 @@ function Offer({ unlock, claimed, done, close }) {
 function App() {
   const [user, save] = useState(load),
     [page, go] = useState("Menu"),
-    [panel, show] = useState(""),
+    [trail, setTrail] = useState([]),
+    [panel, setPanel] = useState(""),
     [diet, filter] = useState("All dishes"),
     [search, type] = useState(""),
     [use, redeem] = useState(true),
@@ -289,13 +291,59 @@ function App() {
       credits: cost.balance,
     });
     redeem(true);
-    show("Order complete");
+    // Never return to an already submitted checkout.
+    setTrail((t) => t.filter((step) => !step.panel));
+    setPanel("Order complete");
   }
+  function remember() {
+    const step = {
+      page,
+      panel,
+      diet,
+      search,
+      y: window.scrollY,
+      inside: dialog.current.scrollTop,
+    };
+    setTrail((t) => [...t, step]);
+  }
+  function show(next) {
+    if (next === panel) return;
+    if (next) remember();
+    else
+      setTrail((t) =>
+        t.slice(
+          0,
+          t.findLastIndex((step) => !step.panel),
+        ),
+      );
+    setPanel(next);
+  }
+  function back() {
+    const last = trail.at(-1);
+    if (!last) return;
+    setTrail((t) => t.slice(0, -1));
+    go(last.page);
+    filter(last.diet);
+    type(last.search);
+    setPanel(last.panel);
+    requestAnimationFrame(() => {
+      window.scrollTo(0, last.y);
+      dialog.current.scrollTop = last.inside;
+    });
+  }
+  const backButton = (
+    <button className="stepBack" onClick={back}>
+      <ArrowLeft size={18} />
+      Back
+    </button>
+  );
   function navigate(t) {
+    if (t === "Menu") setTrail([]);
+    else if (t !== page || panel) remember();
     go(t);
     filter("All dishes");
     type("");
-    show("");
+    setPanel("");
     window.scrollTo(0, 0);
   }
   const visible = menu.filter(
@@ -344,6 +392,7 @@ function App() {
         </div>
       </header>
       <main className="wrap">
+        {!panel && trail.length > 0 && backButton}
         {page === "Menu" && (
           <section className="hero">
             <div className="pitch">
@@ -543,6 +592,7 @@ function App() {
       >
         <div className="inside">
           <div className="line top">
+            {trail.length > 0 && backButton}
             <h3>{selected?.name || panel}</h3>
             <button aria-label="Close" onClick={() => show("")}>
               <X />
@@ -626,7 +676,7 @@ function App() {
               count={count}
               place={place}
               bag={bag}
-              back={() => show("My bag")}
+              back={back}
             />
           )}
           {panel === "My bag" &&
