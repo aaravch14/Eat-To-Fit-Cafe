@@ -1,3 +1,4 @@
+import { Savings } from "./Perks";
 import { Checkout, Receipt } from "./Checkout";
 import { cafe } from "./quote";
 const gateway = import.meta.env.VITE_GATEWAY === "test";
@@ -727,6 +728,7 @@ function App() {
                     credits
                   </label>
                 )}
+                <Savings cost={cost} />
                 <h3 className="line">
                   Total <span>{money(cost.due)}</span>
                 </h3>

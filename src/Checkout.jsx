@@ -1,3 +1,4 @@
+import { Tables } from "./Perks";
 import React, { useState } from "react";
 import { gst, receipt } from "./receipt";
 import { cafe, distance, shipping } from "./quote";
@@ -30,7 +31,7 @@ export function Checkout({ cost, place, count, back, bag }) {
   const gateway = import.meta.env.VITE_GATEWAY === "test";
   async function submit(e) {
     e.preventDefault();
-    if (!valid || busy) return;
+    if (!valid || busy || (dine && !table)) return;
     if (!gateway) return place({ ...info, id: "DEMO-" + Date.now() });
     lock(true);
     try {
@@ -91,16 +92,7 @@ export function Checkout({ cost, place, count, back, bag }) {
             </button>
           ))}
         </div>
-        {dine && (
-          <select required value={table} onChange={(e) => pick(e.target.value)}>
-            <option value="">Select your table</option>
-            {Array.from({ length: 20 }, (_, i) => (
-              <option key={i} value={i + 1}>
-                Table {i + 1}
-              </option>
-            ))}
-          </select>
-        )}
+        {dine && <Tables table={table} pick={pick} />}
         {delivery && (
           <>
             <p>{cafe.name}</p>
@@ -151,7 +143,9 @@ export function Checkout({ cost, place, count, back, bag }) {
             </strong>
             <br />
             {dine
-              ? "To your table"
+              ? table
+                ? "To table " + table
+                : "To your table"
               : delivery
                 ? "Estimated arrival"
                 : "Ready for pickup"}{" "}
@@ -186,8 +180,15 @@ export function Checkout({ cost, place, count, back, bag }) {
         )}
         <p>Test only · No charge or food dispatch. Use sample details.</p>
         {error}
-        <button className="primary" disabled={!valid || busy}>
-          {valid ? "Test payment · " + rs(due) : "Check delivery distance"}
+        <button
+          className="primary"
+          disabled={!valid || busy || (dine && !table)}
+        >
+          {dine && !table
+            ? "Choose a table to continue"
+            : valid
+              ? "Test payment · " + rs(due)
+              : "Check delivery distance"}
         </button>
         <button type="button" className="loc" onClick={back}>
           Back to bag
